@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Isla Boreal 3D</title>
+<link rel="stylesheet" href="./src/view/styles.css">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
+</head>
+<body>
+<main id="game">
+<header><b>❄ ISLA BOREAL</b><span>🪙 <strong id="coins">0</strong></span></header>
+<nav>
+<button data-p="chat">Chat</button><button data-p="custom">Personalizar</button>
+<button data-p="shop">Tienda</button><button data-p="bag">Inventario</button>
+<button data-p="game">Minijuego</button><button data-p="admin">Moderación</button>
+</nav>
+<aside>Mueve con WASD o flechas y recoge monedas.</aside>
+<section id="panel" class="panel hide"><button id="close">Cerrar</button><div id="inside"></div></section>
+<output id="toast"></output>
+</main>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
