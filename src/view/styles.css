@@ -1,0 +1,18 @@
+*{box-sizing:border-box}
+html,body,#game{margin:0;width:100%;height:100%;overflow:hidden;font-family:Arial,sans-serif}
+canvas{display:block}
+header{position:absolute;z-index:2;top:16px;left:18px;right:18px;display:flex;justify-content:space-between;color:#18344b;background:#ffffffd9;padding:12px 16px;border-radius:14px;pointer-events:none}
+nav{position:absolute;z-index:2;top:78px;left:18px;display:flex;gap:6px;flex-wrap:wrap;max-width:95%}
+button{border:0;border-radius:9px;padding:9px 12px;background:#235d91;color:white;font-weight:bold;cursor:pointer}
+button:hover{background:#17466f}
+aside{position:absolute;bottom:14px;left:50%;transform:translateX(-50%);background:#ffffffdf;padding:10px 14px;border-radius:10px;font-size:13px;white-space:nowrap}
+.panel{position:absolute;z-index:4;right:18px;top:135px;width:min(360px,calc(100% - 36px));max-height:70%;overflow:auto;background:#fffffff2;color:#17334a;border-radius:16px;padding:18px;box-shadow:0 10px 35px #12344a44}
+.panel h2{margin-top:0}.panel label{display:block;margin:12px 0}
+.panel input,.panel select{display:block;width:100%;padding:9px;margin-top:5px;border:1px solid #b8ccd8;border-radius:8px}
+.hide{display:none}#close{float:right;background:#647b8a}
+.chat{max-height:150px;overflow:auto;background:#eef6f9;padding:8px;border-radius:8px}
+.panel form{display:flex;gap:6px}.panel form input{min-width:0}
+small{color:#657b89}
+#toast{position:absolute;bottom:60px;left:50%;transform:translateX(-50%);background:#17334a;color:white;padding:10px 16px;border-radius:10px;opacity:0;transition:opacity .2s}
+#toast.show{opacity:1}
+@media(max-width:600px){nav button{font-size:11px;padding:8px}aside{font-size:10px;white-space:normal;width:90%;text-align:center}}

@@ -1,0 +1,99 @@
+classDiagram
+  class Entity {
+    <<abstract>>
+    +update(dt)
+  }
+  class Penguin {
+    +coins
+    +inventory
+    +name
+    +move(direction, dt)
+    +setColor(color)
+    +update(dt)
+  }
+  class Coin {
+    +collected
+    +update(dt)
+  }
+  class World {
+    +scene
+    +camera
+    +coins
+    +addPenguin(penguin)
+    +update(dt)
+  }
+  class EventBus {
+    +subscribe(eventName, listener)
+    +publish(eventName, payload)
+  }
+  class IChatPolicy {
+    <<interface contract>>
+    +isAllowed(message)
+  }
+  class IRewardStrategy {
+    <<interface contract>>
+    +getReward()
+  }
+  class WordFilterPolicy {
+    +isAllowed(message)
+    +addWord(word)
+  }
+  class CorrectAnswerReward {
+    +getReward()
+  }
+  class NoReward {
+    +getReward()
+  }
+  class ItemFactory {
+    +createItems()
+  }
+  class HUDView {
+    +setHandlers(handlers)
+    +show(title, html)
+    +coins(total)
+    +msg(message)
+  }
+  class GameController {
+    +start()
+    +bindObserver()
+  }
+  class PlayerController {
+    +update(dt)
+  }
+  class ChatController {
+    +open()
+  }
+  class CustomizationController {
+    +open()
+  }
+  class ShopController {
+    +openShop()
+    +buy(index)
+    +openInventory()
+  }
+  class MiniGameController {
+    +open()
+    +answer(value)
+  }
+  class ModerationController {
+    +open()
+  }
+  Entity <|-- Penguin
+  Entity <|-- Coin
+  IChatPolicy <|.. WordFilterPolicy
+  IRewardStrategy <|.. CorrectAnswerReward
+  IRewardStrategy <|.. NoReward
+  World o-- Penguin
+  World o-- Coin
+  GameController --> PlayerController
+  GameController --> ChatController
+  GameController --> CustomizationController
+  GameController --> ShopController
+  GameController --> MiniGameController
+  GameController --> ModerationController
+  GameController --> HUDView
+  GameController --> EventBus
+  ChatController --> IChatPolicy
+  ModerationController --> WordFilterPolicy
+  MiniGameController --> IRewardStrategy
+  ShopController ..> ItemFactory
